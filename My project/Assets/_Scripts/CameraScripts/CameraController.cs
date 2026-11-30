@@ -24,7 +24,11 @@ public class CameraController : MonoBehaviour
     public Image reticle;
     public MeshRenderer playerrender;
     public Collider playercollider;
+
+    public MeshRenderer rotationTrackRenderer;
+    public Collider rotationTrackCollider;
     private GameObject triggerarea;
+
     private CameraTriggerArea area;
     [SerializeField] private bool lookdown;
     public bool lookingatConsole;
@@ -49,6 +53,8 @@ public class CameraController : MonoBehaviour
                 reticle.enabled = true;
                 playerrender.enabled = true;
                 playercollider.enabled = true;
+                rotationTrackRenderer.enabled = true;
+                rotationTrackCollider.enabled = true;
                 lookingatConsole = false;
                 MoveCamera();
                 triggerarea.SetActive(true);
@@ -121,8 +127,10 @@ public class CameraController : MonoBehaviour
         reticle.enabled = false;
         playerrender.enabled = false;
         playercollider.enabled = false;
+        rotationTrackRenderer.enabled = false;
+        rotationTrackCollider.enabled = false;
 
-        if(currentTag == "Console")
+        if (currentTag == "Console")
         {
             Quaternion targetRotation = Quaternion.Euler(90f, 90f, 0);
             Vector3 targetPosition = currentTarget.position + cameraOffset;

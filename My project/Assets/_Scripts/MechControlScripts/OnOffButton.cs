@@ -1,6 +1,7 @@
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class OnOffButton : MonoBehaviour
 {
@@ -20,11 +21,16 @@ public class OnOffButton : MonoBehaviour
     public float turnspeed;
     private float finalturnspeed;
     [SerializeField] private Rigidbody mechrb;
+    
+    //bool to check if the position of the levers has reset after the engine overheated
+    //did it this way so that a bunch of code isn't running every frame if the controls are off or the engine is overheated
+    private bool hasReset;
 
 
     private void Start()
     {
         isOn = false;
+        hasReset = false;
     }
     private void FixedUpdate()
     {
@@ -65,8 +71,8 @@ public class OnOffButton : MonoBehaviour
                 //allows for mech on map to rotate on the y axis
                 mechrb.constraints &= ~RigidbodyConstraints.FreezeRotationY;
 
-                //future proofing for later addition of making the amount the lever is pulled or pushed influence how fast the mech turns or moves
-                finalturnspeed = turnspeed * -1;
+
+                finalturnspeed = turnspeed;
 
                 if (finalturnspeed > 0)
                 {
@@ -80,8 +86,7 @@ public class OnOffButton : MonoBehaviour
                 //allows for mech on map to rotate on the y axis
                 mechrb.constraints &= ~RigidbodyConstraints.FreezeRotationY;
 
-                //future proofing for later addition of making the amount the lever is pulled or pushed influence how fast the mech turns or moves
-                finalturnspeed = turnspeed * 1;
+                finalturnspeed = turnspeed;
 
                 if (finalturnspeed < 0)
                 {
@@ -105,11 +110,86 @@ public class OnOffButton : MonoBehaviour
                 //sets the mech's velocity to zero when either of the levers is neither up or down
                 mechrb.linearVelocity = Vector3.zero;
                 mechrb.angularVelocity = new Vector3(0, 0f, 0f);
+            }   
+        }
+        else if (engine.engineoverheated)
+        {
+            if (hasReset == false)
+            {
+                Debug.Log("Mech control off");
+                leftLever.EngineOffBehavior();
+                rightLever.EngineOffBehavior();
+                //stops the mech on the map from being able to rotate on the y axis
+                mechrb.constraints |= RigidbodyConstraints.FreezeRotationY;
+
+
+                //stops the mech on the map from being able to move on the X and Y axis
+                mechrb.constraints |= RigidbodyConstraints.FreezePositionX;
+                mechrb.constraints |= RigidbodyConstraints.FreezePositionZ;
+
+                //sets the mech's velocity to zero when either of the levers is neither up or down
+                mechrb.linearVelocity = Vector3.zero;
+                mechrb.angularVelocity = new Vector3(0, 0f, 0f);
+                hasReset = true;
             }
-            
+        }
+    }
+    private void OnMouseDown()
+    {
+        if (!engine.engineoverheated)
+        {
+            isOn = !isOn;
+            hasReset = false;
         }
         else
         {
+            Debug.Log("Fix engine to turn on mech control");
+        }
+        
+
+        if (isOn)
+        {
+            Debug.Log("Mech control on");
+        }
+        else if (!isOn)
+        {
+            Debug.Log("Mech control off");
+            leftLever.EngineOffBehavior();
+            rightLever.EngineOffBehavior();
+            //stops the mech on the map from being able to rotate on the y axis
+            mechrb.constraints |= RigidbodyConstraints.FreezeRotationY;
+
+
+            //stops the mech on the map from being able to move on the X and Y axis
+            mechrb.constraints |= RigidbodyConstraints.FreezePositionX;
+            mechrb.constraints |= RigidbodyConstraints.FreezePositionZ;
+
+            //sets the mech's velocity to zero when either of the levers is neither up or down
+            mechrb.linearVelocity = Vector3.zero;
+            mechrb.angularVelocity = new Vector3(0, 0f, 0f);
+        }
+    }
+
+    public void OnTurnOnEngine(InputAction.CallbackContext context)
+    {
+        if (!engine.engineoverheated)
+        {
+            isOn = !isOn;
+            hasReset = false;
+        }
+        else
+        {
+            Debug.Log("Fix engine to turn on mech control");
+        }
+
+
+        if (isOn)
+        {
+            Debug.Log("Mech control on");
+        }
+        else if (!isOn)
+        {
+            Debug.Log("Mech control off");
             leftLever.EngineOffBehavior();
             rightLever.EngineOffBehavior();
             //stops the mech on the map from being able to rotate on the y axis
@@ -125,22 +205,5 @@ public class OnOffButton : MonoBehaviour
             mechrb.angularVelocity = new Vector3(0, 0f, 0f);
         }
 
-    }
-    private void OnMouseDown()
-    {
-        if (!engine.engineoverheated)
-        {
-            isOn = !isOn;
-        }
-        
-
-        if (isOn)
-        {
-            Debug.Log("Mech control on");
-        }
-        else if (!isOn)
-        {
-            Debug.Log("Mech control off");
-        }
     }
 }

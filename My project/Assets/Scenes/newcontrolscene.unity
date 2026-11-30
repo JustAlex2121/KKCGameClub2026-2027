@@ -1549,7 +1549,7 @@ GameObject:
   - component: {fileID: 297298557}
   - component: {fileID: 297298556}
   m_Layer: 0
-  m_Name: Capsule (2)
+  m_Name: EnemySonarTest3
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1852,7 +1852,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 57
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -1947,6 +1947,8 @@ MonoBehaviour:
   reticle: {fileID: 1827625568}
   playerrender: {fileID: 1093189338}
   playercollider: {fileID: 732176879}
+  rotationTrackRenderer: {fileID: 1927289174}
+  rotationTrackCollider: {fileID: 1927289173}
   lookdown: 0
   lookingatConsole: 0
 --- !u!114 &330585549
@@ -2491,7 +2493,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sonar: {fileID: 1662781855}
   engine: {fileID: 444585678}
-  timeVisible: 5
+  timeVisible: 4
 --- !u!1 &406339187
 GameObject:
   m_ObjectHideFlags: 0
@@ -3019,7 +3021,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   engineoverheated: 0
-  enginetimer: 20
+  enginetimer: 13
   enginerod1on: 0
   enginerod2on: 0
   enginerod3on: 0
@@ -3464,7 +3466,7 @@ GameObject:
   - component: {fileID: 540908173}
   - component: {fileID: 540908172}
   m_Layer: 0
-  m_Name: Capsule
+  m_Name: EnemySonarTest1
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4719,7 +4721,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!64 &799202559
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -5120,11 +5122,11 @@ Transform:
   m_GameObject: {fileID: 874286144}
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
-  m_LocalPosition: {x: 21.36, y: 14, z: 2.52}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 28.820402, z: 0}
+  m_LocalScale: {x: 1.6851754, y: 1.6851754, z: 2.5170658}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1859718311}
+  m_Father: {fileID: 1662781850}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!114 &874286146
 MonoBehaviour:
@@ -5203,7 +5205,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 47.1
+  field of view: 46
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -5228,13 +5230,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 874286144}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 85d16574052680c44b022349ae114d16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   mechtransform: {fileID: 1662781850}
   cameraoffset: 14
+  lockCamera: 0
 --- !u!1 &880451901
 GameObject:
   m_ObjectHideFlags: 0
@@ -6216,7 +6219,7 @@ GameObject:
   - component: {fileID: 1008087192}
   - component: {fileID: 1008087191}
   m_Layer: 0
-  m_Name: Capsule (1)
+  m_Name: EnemySonarTest2
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9084,6 +9087,7 @@ Transform:
   m_LocalScale: {x: 0.59341, y: 0.397288, z: 0.59341}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 874286145}
   - {fileID: 676960841}
   m_Father: {fileID: 1859718311}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -9870,6 +9874,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 9caa3d8a-6b2f-4e8e-8bad-6ede561bd9be
     m_ActionName: UI/TrackedDeviceOrientation
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 616839332}
+        m_TargetAssemblyTypeName: OnOffButton, Assembly-CSharp
+        m_MethodName: OnTurnOnEngine
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 188d1746-6fe7-4d50-b441-ef61b1decc85
+    m_ActionName: Player/TurnOnEngine
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Keyboard&Mouse
   m_DefaultActionMap: 
@@ -10402,7 +10422,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1662781850}
-  - {fileID: 874286145}
   - {fileID: 1639249494}
   - {fileID: 1140867128}
   - {fileID: 1586318107}
@@ -11391,7 +11410,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!64 &2021908031
 MeshCollider:
   m_ObjectHideFlags: 0

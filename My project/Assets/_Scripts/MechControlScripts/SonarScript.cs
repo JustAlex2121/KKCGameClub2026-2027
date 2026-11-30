@@ -8,6 +8,7 @@ public class SonarScript : MonoBehaviour
     private float visibleTime = 5f;
 
     private bool sonarStarted;
+    
 
     void Start()
     {
