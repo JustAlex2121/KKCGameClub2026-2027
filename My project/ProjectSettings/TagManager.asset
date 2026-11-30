@@ -12,6 +12,8 @@ TagManager:
   - On
   - Off
   - Canvas
+  - Enemy
+  - Environment
   layers:
   - Default
   - TransparentFX
