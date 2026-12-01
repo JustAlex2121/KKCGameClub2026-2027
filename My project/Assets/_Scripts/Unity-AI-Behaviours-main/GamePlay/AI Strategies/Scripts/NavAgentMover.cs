@@ -8,6 +8,11 @@ public class NavAgentMover : MonoBehaviour
 {
     private NavMeshAgent agent;
 
+    private void Start()
+    {
+        Debug.Log(name + "on NavMesh" + agent.isOnNavMesh);
+    }
+
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
