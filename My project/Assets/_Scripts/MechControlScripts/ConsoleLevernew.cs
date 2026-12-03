@@ -310,24 +310,6 @@ public class ConsoleLevernew : MonoBehaviour
 
     }
 
-    private void HandleMovement()
-    {
-        if (isUp)
-        {
-            origleverPosition.x = maxLocalX;
-            Debug.Log("Position changed to top");
-        }
-        if (isNeutral)
-        {
-            origleverPosition.x = midLocalX;
-
-        }
-        else
-        {
-            origleverPosition.x = minLocalX;
-        }
-
-        transform.localPosition = origleverPosition;
-    }
+ 
     
 }

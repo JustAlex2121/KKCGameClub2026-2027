@@ -37,6 +37,7 @@ public class PlayerController : MonoBehaviour
         jumpInput = InputSystem.actions.FindAction("Jump");
         jumpInput.started += Jumped;
 
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
 
@@ -93,7 +94,7 @@ public class PlayerController : MonoBehaviour
         characterController.Move(moveDirection * Time.deltaTime);
     }
 
-    private void Jumped(InputAction.CallbackContext _)
+    private void Jumped(InputAction.CallbackContext context)
     {
         jumped = true;
     }
