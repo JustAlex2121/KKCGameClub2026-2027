@@ -174,7 +174,6 @@ public class ConsoleLevernew : MonoBehaviour
                     {
                         isNeutral = false;
                         isUp = true;
-                        Debug.Log("it should be going up");
                         origleverPosition.x = maxLocalX;
 
                     }
@@ -184,12 +183,7 @@ public class ConsoleLevernew : MonoBehaviour
                         isNeutral = true;
                         origleverPosition.x = midLocalX;
                     }
-                    //HandleMovement();
                     transform.localPosition = origleverPosition;
-                }
-                else
-                {
-                    Debug.Log("lever is all the way up");
                 }
             }
         }
@@ -210,7 +204,6 @@ public class ConsoleLevernew : MonoBehaviour
                     {
                         isUp = false;
                         isNeutral = true;
-                        Debug.Log("it should be going to neutral");
                         origleverPosition.x = midLocalX;
 
                     }
@@ -222,10 +215,6 @@ public class ConsoleLevernew : MonoBehaviour
                     }
                     //HandleMovement();
                     transform.localPosition = origleverPosition;
-                }
-                else
-                {
-                    Debug.Log("lever is all the way down");
                 }
             }
         }
@@ -239,17 +228,13 @@ public class ConsoleLevernew : MonoBehaviour
         {
             if (!isleftLever && OnOff.isOn)
             {
-                if (isleftLever)
-                {
-                    Debug.Log("this shouldn't be running");
-                }
+                
                 if (camcontrol.lookingatConsole && !isUp)
                 {
                     if (isNeutral)
                     {
                         isNeutral = false;
                         isUp = true;
-                        Debug.Log("it should be going up");
 
                         origleverPosition.x = maxLocalX;
 
@@ -260,12 +245,7 @@ public class ConsoleLevernew : MonoBehaviour
                         isNeutral = true;
                         origleverPosition.x = midLocalX;
                     }
-                    //HandleMovement();
                     transform.localPosition = origleverPosition;
-                }
-                else
-                {
-                    Debug.Log("lever is all the way up");
                 }
             }
         }
@@ -286,7 +266,6 @@ public class ConsoleLevernew : MonoBehaviour
                     {
                         isUp = false;
                         isNeutral = true;
-                        Debug.Log("it should be going to neutral");
                         origleverPosition.x = midLocalX;
 
                     }
@@ -299,10 +278,6 @@ public class ConsoleLevernew : MonoBehaviour
                     }
                     //HandleMovement();
                     transform.localPosition = origleverPosition;
-                }
-                else
-                {
-                    Debug.Log("lever is all the way down");
                 }
             }
         }

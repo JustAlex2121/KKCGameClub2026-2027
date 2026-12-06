@@ -17,7 +17,6 @@ public class ReactorRod : MonoBehaviour
     }
     private void OnTriggerEnter(Collider trigger)
     {
-        Debug.Log("trigger entered");
         if (trigger.CompareTag("On"))
         {
             if (rodNumber == 1)

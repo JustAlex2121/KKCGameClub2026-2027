@@ -8,6 +8,8 @@ public class SonarScript : MonoBehaviour
     private float visibleTime = 5f;
 
     private bool sonarStarted;
+    [Header("Put half of what you want")]
+    [SerializeField]private float aggressionIncrease;
     
 
     void Start()
@@ -47,7 +49,16 @@ public class SonarScript : MonoBehaviour
 
             if (hitCollider.gameObject.CompareTag("Enemy"))
             {
-                //aggression meter increase logic here
+                AggressionMeter meter = hitCollider.gameObject.GetComponent<AggressionMeter>();
+                if(meter != null)
+                {
+                    meter.aggression += aggressionIncrease;
+                }
+                else
+                {
+                    Debug.Log("enemy does not have Aggression Meter Script!!!!");
+                }
+
             }
 
             GameObject targetEnemy = hitCollider.gameObject;

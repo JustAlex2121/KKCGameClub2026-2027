@@ -4,6 +4,7 @@ using UnityEngine;
 using static UnityEngine.GraphicsBuffer;
 using System.Collections;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class CameraController : MonoBehaviour
 {
@@ -33,6 +34,16 @@ public class CameraController : MonoBehaviour
     private CameraTriggerArea area;
     [SerializeField] private bool lookdown;
     public bool lookingatConsole;
+    private UICenter ui;
+    private bool tutorialHidden;
+    private bool altTextDisplayed;
+
+    private void Start()
+    {
+        ui = GameObject.FindWithTag("Canvas").GetComponent<UICenter>();
+        tutorialHidden = false;
+        altTextDisplayed = false;
+    }
 
     void Update()
     {
@@ -89,6 +100,14 @@ public class CameraController : MonoBehaviour
                 if(currentTag == "Console")
                 {
                     lookingatConsole = true;
+                    if (ui.enableTutorials && !tutorialHidden && lookingatConsole)
+                    {
+                        ui.consoleTutorial.gameObject.SetActive(true);
+                        ui.consoleTutorial.text = "*Press W and S to move left \r\n  lever up or down\r\n*Press Up and Down arrow to \r\n  move right lever up or down\r\n*Press T to turn on engine\r\n*Press R to use Sonar\r\n*Press H to hide Tutorial\r\n*Press M for more info\r\n";
+                        
+
+                    }
+                   
                 }
                 if (!storedPos)
                 {
@@ -181,4 +200,50 @@ public class CameraController : MonoBehaviour
         triggerarea.SetActive(false);
 
     }
+
+    public void OnHideTutorial(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (ui.enableTutorials && lookingatConsole)
+            {
+                tutorialHidden = !tutorialHidden;
+                if (tutorialHidden)
+                {
+                    ui.consoleTutorial.gameObject.SetActive(false);
+
+                }
+                else if (!tutorialHidden)
+                {
+                    ui.consoleTutorial.gameObject.SetActive(true);
+
+                }
+            }
+            
+        }
+    }
+
+    public void OnMoreInfoTutorial(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (ui.enableTutorials && lookingatConsole && !tutorialHidden)
+            {
+                if (altTextDisplayed)
+                {
+                    ui.consoleTutorial.text = "*Crashing into walls will lead \r\n  enemies to you.\r\n*Using the Sonar will reveal \r\n  nearby enemies, but will also \r\n  alert them.\r\n*If your engine breaks enemies\r\n  around you will be alerted and \r\n  you must fix it\r\n  or you will be unable to move.";
+                    
+                }
+                else if (!altTextDisplayed)
+                {
+                    ui.consoleTutorial.text = "*Press W and S to move left \r\n  lever up or down\r\n*Press Up and Down arrow to \r\n  move right lever up or down\r\n*Press T to turn on engine\r\n*Press R to use Sonar\r\n*Press H to hide Tutorial\r\n*Press M for more info\r\n";
+
+                }
+                altTextDisplayed = !altTextDisplayed;
+            }
+
+        }
+    }
+
+
 }

@@ -5,8 +5,17 @@ public class EngineControlScript : MonoBehaviour
 {
 
     public bool engineoverheated;
+    [Header("How much the engine breaking increases enemy aggression(put half of what you want)")]
+    [SerializeField]private float enemyAggressionIncrease;
 
-    [Header("How long before the engine overheats")]
+    [Header("How far the sound of the engine breaking reaches")]
+    [SerializeField] private float noiseRange;
+    [SerializeField] private bool displayNoiseRange;
+
+    [Header("The transform of the mech on the map")]
+    [SerializeField] private Transform mechTransform;
+
+    [Header("How long before the engine breaks")]
     public float enginetimer;
 
     //value storing if the rods are up or down(on or off)
@@ -89,6 +98,7 @@ public class EngineControlScript : MonoBehaviour
             yield return null;
         }
 
+        AlertEnemies();
         reactorrodsokay = false;
         enginedialsokay = false;
         Debug.Log("engine overheated");
@@ -111,4 +121,54 @@ public class EngineControlScript : MonoBehaviour
         powerbutton.isOn = false;
         yield break;
     }
+
+    public void AlertEnemies()
+    {
+            //gets all colliders within the radius
+            Collider[] hitColliders = Physics.OverlapSphere(mechTransform.position, noiseRange);
+
+
+            StartCoroutine(MakeNoise(hitColliders));
+        
+
+    }
+
+    IEnumerator MakeNoise(Collider[] colliders)
+    {
+        foreach (Collider hitCollider in colliders)
+        {
+            //ignores gameobjects with the "Environment" and "Mech" tag
+            if (hitCollider.gameObject.CompareTag("Environment") || hitCollider.gameObject.CompareTag("Mech"))
+            {
+                continue;
+            }
+
+            if (hitCollider.gameObject.CompareTag("Enemy"))
+            {
+                AggressionMeter meter = hitCollider.gameObject.GetComponent<AggressionMeter>();
+                if (meter != null)
+                {
+                    meter.aggression += enemyAggressionIncrease;
+                }
+                else
+                {
+                    Debug.Log("enemy does not have Aggression Meter Script!!!!");
+                }
+            }
+
+        }
+        yield break;
+    }
+
+    //visualizes the detection radius in the scene view
+    void OnDrawGizmosSelected()
+    {
+        if (displayNoiseRange)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(mechTransform.position, noiseRange);
+        }
+
+    }
+
 }

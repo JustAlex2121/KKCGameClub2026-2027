@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class SonarButton : MonoBehaviour
 {
@@ -10,20 +11,48 @@ public class SonarButton : MonoBehaviour
 
     [Header("How long the enemies are visible after being detected by sonar")]
     public float timeVisible = 5f;
+    private Camera maincam;
+    private CameraController cam;
+    [SerializeField] private OnOffButton OnOff;
 
-    //add engine control script so that button can't be used when engine is overheated
+    private void Start()
+    {
+        maincam = Camera.main;
+        cam = maincam.GetComponent<CameraController>();
+    }
+
 
     private void OnMouseDown()
     {
-        if (!engine.engineoverheated)
+        if (!engine.engineoverheated && OnOff.isOn)
         {
             sonar.FindObjectsInRange(timeVisible);
         }
         else
         {
-            Debug.Log("Cannot use sonar while engine is overheated");
+            Debug.Log("Cannot use sonar while engine is overheated or off");
         }
 
     }
-        
+
+    public void OnUseSonar(InputAction.CallbackContext context)
+    {
+        if (context.performed)
+        {
+            if (cam.lookingatConsole)
+            {
+                if (!engine.engineoverheated && OnOff.isOn)
+                {
+                    sonar.FindObjectsInRange(timeVisible);
+                }
+                else
+                {
+                    Debug.Log("Cannot use sonar while engine is overheated or off");
+                }
+            }
+        }
+ 
+
+    }
+
 }

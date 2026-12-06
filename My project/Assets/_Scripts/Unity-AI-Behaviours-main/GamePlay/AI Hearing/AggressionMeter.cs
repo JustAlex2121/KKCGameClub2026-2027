@@ -12,7 +12,7 @@ public class AggressionMeter : MonoBehaviour
     private AggressionLevel previouslevel; 
 
     [Range(0, 100)]
-    [SerializeField] private float aggression = 0f;
+    public float aggression = 0f;
     [SerializeField] private float gainpernoise = 25f;
     [SerializeField] private float drainpersecond = 3f;
     

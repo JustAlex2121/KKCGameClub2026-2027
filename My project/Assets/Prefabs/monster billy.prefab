@@ -54,7 +54,7 @@ GameObject:
   - component: {fileID: 6039380437717330980}
   m_Layer: 0
   m_Name: billy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -69,7 +69,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 62.439728, y: -6.0430603, z: 142.28844}
-  m_LocalScale: {x: 4.3658, y: 4.3658, z: 4.3658}
+  m_LocalScale: {x: 9.762847, y: 9.762847, z: 9.762847}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2806149906944827658}
@@ -89,7 +89,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8000826819414215656}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -105,7 +105,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: bf2e041ae6dd2924a943f4e4dab7519f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

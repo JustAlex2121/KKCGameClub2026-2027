@@ -1,8 +1,14 @@
+using TMPro;
+using UnityEngine.UI;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UI;
+
 
 public class UICenter : MonoBehaviour
 {
+    public bool enableTutorials;
+    public TextMeshProUGUI consoleTutorial;
+    public TextMeshProUGUI valvesTutorial;
+    public TextMeshProUGUI rodsTutorial;
 
 }

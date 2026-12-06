@@ -10,16 +10,17 @@ public class Zoominbuttons : MonoBehaviour
 
     [SerializeField] private static int currentFOV;
 
-    [Header("Lower values zoom in further")]
-    [Range(26, 46)] public int maxZoomValue;
-    [Range(48, 56)] public int minZoomValue;
+    [Header("Lower values zoom in further(Base values are 46 and 56)(min value should be larger)")]
+    [Range(26, 66)] public int maxZoomValue;
+    [Range(28, 86)] public int minZoomValue;
    
 
     private void Start()
     {
-        currentFOV = minZoomValue;
+        currentFOV = maxZoomValue;
         mapcamera.fieldOfView = currentFOV;
     }
+  
     private void OnMouseDown()
     {
         if (isPlusButton)

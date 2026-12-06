@@ -33,7 +33,6 @@ public class DialControl : MonoBehaviour
 
         startingRotation = transform.localRotation;
         firsttimeRan = false;
-        Debug.Log("snap 0 is" + snapAngles[0]);
 
         //current angle matching the dial's starting local rotation
         currentAngle = Vector3.Dot(transform.localEulerAngles, rotationAxis);
@@ -66,7 +65,6 @@ public class DialControl : MonoBehaviour
         if (!firsttimeRan)
         {
             angleDifference = 0;
-            //Debug.Log("Shit shit shit shit");
         }
 
         float targetAngle = currentAngle + angleDifference;
@@ -84,9 +82,7 @@ public class DialControl : MonoBehaviour
             {
                 snappedAngle = snapAngles[0];
                 firsttimeRan = true;
-                //Debug.Log("FUCK FUCK FUCK FUCK" + snappedAngle);
             }
-            //Debug.Log("snappedangle before transforming position " + snappedAngle);
             //rotates object to specifc set angle on the specified axis while taking into account the starting rotation
             transform.localRotation = startingRotation * Quaternion.AngleAxis(snappedAngle, rotationAxis);
 

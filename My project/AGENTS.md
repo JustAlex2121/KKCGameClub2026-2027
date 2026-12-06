@@ -2,7 +2,7 @@
 - Project name: My project
 - Unity version: Unity 6000.0.66f2
 - Active game object:
-  - Name: Rod4moveCollider
-  - Tag: Untagged
+  - Name: Main Camera
+  - Tag: MainCamera
   - Layer: Default
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
