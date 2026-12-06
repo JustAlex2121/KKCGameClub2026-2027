@@ -12,6 +12,7 @@ public class CameraController : MonoBehaviour
 
     public float transitionSpeed = 5f;
     private Vector3 cameraOffset;
+    private Vector3 cameraRotation;
 
 
     private Vector3 originalPosition;
@@ -82,6 +83,7 @@ public class CameraController : MonoBehaviour
                 triggerarea = hit.collider.gameObject;
                 area = triggerarea.GetComponent<CameraTriggerArea>();
                 cameraOffset = area.triggerCameraOffset;
+                cameraRotation = area.triggerCameraRotation;
                 currentTarget = hit.transform;
                 isLocked = true;
                 if(currentTag == "Console")
@@ -129,21 +131,36 @@ public class CameraController : MonoBehaviour
         playercollider.enabled = false;
         rotationTrackRenderer.enabled = false;
         rotationTrackCollider.enabled = false;
-
-        if (currentTag == "Console")
+        /*
+        if (cameraDown)
         {
-            Quaternion targetRotation = Quaternion.Euler(90f, 90f, 0);
+            Quaternion targetRotation = Quaternion.Euler(cameraRotation);
+
+            while (Quaternion.Angle(transform.rotation, targetRotation) > 0.1f)
+            {
+                //rotates camera to look at target
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * transitionSpeed);
+                yield return null;
+            }
+
+            transform.rotation = targetRotation;
+
+        }
+        */
+        if (currentTag == "Console" || currentTag == "Engine")
+        {
+            
             Vector3 targetPosition = currentTarget.position + cameraOffset;
+            Quaternion targetRotation = Quaternion.Euler(cameraRotation);
 
             //continues until position and rotation are close enough to the target
-            while (Vector3.Distance(transform.position, targetPosition) > 0.01f ||
-                   Quaternion.Angle(transform.rotation, targetRotation) > 0.1f)
+            while (Vector3.Distance(transform.position, targetPosition) > 0.01f || Quaternion.Angle(transform.rotation, targetRotation) > 0.1f)
             {
                 //moves camera towards target position
                 transform.position = Vector3.MoveTowards(transform.position, targetPosition, Time.deltaTime * transitionSpeed);
+                    //rotates camera to look at target
+                    transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * transitionSpeed);
 
-                //rotates camera to look at target
-                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * transitionSpeed);
 
                 //waits until the next frame
                 yield return null;
@@ -151,35 +168,17 @@ public class CameraController : MonoBehaviour
 
             //snaps exactly to final values to prevent floating point drift(prevents visual jitter or choppy movement)
             transform.position = targetPosition;
+
             transform.rotation = targetRotation;
         }
-        else if (currentTag == "Engine")
-        {
-            Quaternion targetRotation = Quaternion.Euler(0, 0, 0);
-            Vector3 targetPosition = currentTarget.position + cameraOffset;
 
-            //continues until position and rotation are close enough to the target
-            while (Vector3.Distance(transform.position, targetPosition) > 0.01f ||
-                   Quaternion.Angle(transform.rotation, targetRotation) > 0.1f)
-            {
-                //moves camera towards target position
-                transform.position = Vector3.MoveTowards(transform.position, targetPosition, Time.deltaTime * transitionSpeed);
 
-                //rotates camera to look at target
-                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * transitionSpeed);
-
-                //waits until the next frame
-                yield return null;
-            }
-
-            //snaps exactly to final values to prevent floating point drift(prevents visual jitter or choppy movement)
-            transform.position = targetPosition;
-            transform.rotation = targetRotation;
-        }
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
         ranroutine = true;
+        cameraRotation = new Vector3(0f, 0f, 0f);
         triggerarea.SetActive(false);
+
     }
 }

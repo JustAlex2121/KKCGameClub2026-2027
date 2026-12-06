@@ -1,3 +1,4 @@
+using Unity.Mathematics;
 using UnityEngine;
 
 
@@ -20,6 +21,7 @@ public class DialControl : MonoBehaviour
     [SerializeField] private float minAngle = 0f;
     [SerializeField] private float maxAngle = 270f;
     [SerializeField] private float sensitivity = 1.0f;
+    bool firsttimeRan;
 
     [SerializeField] private GaugeScript gauge;
 
@@ -30,7 +32,8 @@ public class DialControl : MonoBehaviour
         mainCamera = Camera.main;
 
         startingRotation = transform.localRotation;
-
+        firsttimeRan = false;
+        Debug.Log("snap 0 is" + snapAngles[0]);
 
         //current angle matching the dial's starting local rotation
         currentAngle = Vector3.Dot(transform.localEulerAngles, rotationAxis);
@@ -60,6 +63,11 @@ public class DialControl : MonoBehaviour
         //calculates how much the mouse rotated around the dial center by calculating the shortest distance between the two angles * the sensitivity(sensitivity exagerates the angle making the dial turn faster)
         float angleDifference = Mathf.DeltaAngle(baseAngle, currentMouseAngle) * sensitivity;
 
+        if (!firsttimeRan)
+        {
+            angleDifference = 0;
+            //Debug.Log("Shit shit shit shit");
+        }
 
         float targetAngle = currentAngle + angleDifference;
 
@@ -71,9 +79,18 @@ public class DialControl : MonoBehaviour
         if (useSnapAngles)
         {
             float snappedAngle = GetClosestAllowedAngle(targetAngle);
-
+            Debug.Log(snappedAngle);
+            if (!firsttimeRan)
+            {
+                snappedAngle = snapAngles[0];
+                firsttimeRan = true;
+                //Debug.Log("FUCK FUCK FUCK FUCK" + snappedAngle);
+            }
+            //Debug.Log("snappedangle before transforming position " + snappedAngle);
             //rotates object to specifc set angle on the specified axis while taking into account the starting rotation
             transform.localRotation = startingRotation * Quaternion.AngleAxis(snappedAngle, rotationAxis);
+
+
         }
         else
         {

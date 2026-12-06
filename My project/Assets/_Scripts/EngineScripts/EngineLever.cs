@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EngineLever : MonoBehaviour
@@ -7,6 +8,7 @@ public class EngineLever : MonoBehaviour
     public float minLocalY = -5f;
     public float maxLocalY = 5f;
 
+    
 
     private float clampedY;
 
@@ -14,6 +16,8 @@ public class EngineLever : MonoBehaviour
     private Vector3 dragOffset;
     private Plane movementPlane;
     private Transform parentTransform;
+    public Transform pivotPointTransform;
+    private float pivoty;
     [SerializeField] private Transform rodtransform;
     [SerializeField] private Transform ontargetlocation;
     [SerializeField] private Transform offtargetlocation;
@@ -29,6 +33,7 @@ public class EngineLever : MonoBehaviour
         mainCamera = Camera.main;
         //grabs the transform of the parent of the object this script is attached to
         parentTransform = transform.parent;
+        pivoty = pivotPointTransform.position.y;
     }
 
 
@@ -52,23 +57,24 @@ public class EngineLever : MonoBehaviour
 
     void OnMouseUp()
     {
+        
         if(rodduration < 0)
         {
             rodduration *= -1;
         }
 
-        if(transform.localPosition.y > 0f)
+        if(transform.localPosition.y > pivoty)
         {
 
             origleverPosition.y = maxLocalY;
-            StartCoroutine(MoveRodGradually(false));
+            StartCoroutine(MoveRodGradually(true));
 
         }
-        else if (transform.localPosition.y < 0f)
+        else if (transform.localPosition.y < pivoty)
         {
             
             origleverPosition.y = minLocalY;
-            StartCoroutine(MoveRodGradually(true));
+            StartCoroutine(MoveRodGradually(false));
         }
 
         //moves lever back to starting position when the player lets go of the mouse button

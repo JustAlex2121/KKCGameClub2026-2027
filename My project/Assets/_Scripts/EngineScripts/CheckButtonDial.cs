@@ -91,7 +91,7 @@ public class CheckButtonDial : MonoBehaviour
         {
             enginecontrol.enginedialsokay = true;
             enginecontrol.CheckEngineStatus();
-            enginecontrol.coolantdialcollider.enabled = false;
+            enginecontrol.condenserdialcollider.enabled = false;
             enginecontrol.pressuredialcollider.enabled = false;
             Debug.Log("dials okay");
         }

@@ -23,7 +23,7 @@ public class EngineControlScript : MonoBehaviour
     public Collider rod2levercollider;
     public Collider rod3levercollider;
     public Collider rod4levercollider;
-    public Collider coolantdialcollider;
+    public Collider condenserdialcollider;
     public Collider pressuredialcollider;
 
     //value for checking if the rods have already been put into the right position(not useful currently will be later when the rest of the engine stuff is implimented)
@@ -33,7 +33,8 @@ public class EngineControlScript : MonoBehaviour
 
     //reference to other scripts
     private CheckButtonLever button;
-    private CheckButtonDial dial;
+    [SerializeField] private CheckButtonCondenser dialCondenser;
+    [SerializeField] private CheckButtonPressurizer dialPressurizer;
     [SerializeField] private OnOffButton powerbutton;
 
     //materials for the lights
@@ -44,13 +45,12 @@ public class EngineControlScript : MonoBehaviour
     private void Start()
     {
         button = Object.FindFirstObjectByType<CheckButtonLever>();
-        dial = Object.FindFirstObjectByType<CheckButtonDial>();
 
         rod1levercollider.enabled = false;
         rod2levercollider.enabled = false;
         rod3levercollider.enabled = false;
         rod4levercollider.enabled = false;
-        coolantdialcollider.enabled = false;
+        condenserdialcollider.enabled = false;
         pressuredialcollider.enabled = false;
 
         reactorrodsokay = true;
@@ -64,6 +64,13 @@ public class EngineControlScript : MonoBehaviour
 
     public void CheckEngineStatus()
     {
+        if(dialCondenser.condenserFixed && dialPressurizer.pressureFixed)
+        {
+            enginedialsokay = true;
+            condenserdialcollider.enabled = false;
+            pressuredialcollider.enabled = false;
+        }
+
         if(reactorrodsokay && enginedialsokay)
         {
             engineoverheated = false;
@@ -90,16 +97,17 @@ public class EngineControlScript : MonoBehaviour
         rod2levercollider.enabled = true;
         rod3levercollider.enabled = true;
         rod4levercollider.enabled = true;
-        coolantdialcollider.enabled = true;
+        condenserdialcollider.enabled = true;
         pressuredialcollider.enabled = true;
         button.ChangeRods();
-        dial.ChangeValue();
+        dialCondenser.ChangeValue();
+        dialPressurizer.ChangeValue();
         button.rodlight1.GetComponent<MeshRenderer>().material = wrong;
         button.rodlight2.GetComponent<MeshRenderer>().material = wrong;
         button.rodlight3.GetComponent<MeshRenderer>().material = wrong;
         button.rodlight4.GetComponent<MeshRenderer>().material = wrong;
-        dial.lightcoolant.GetComponent<MeshRenderer>().material = wrong;
-        dial.lightpressure.GetComponent<MeshRenderer>().material = wrong;
+        dialCondenser.lightCondenser.GetComponent<MeshRenderer>().material = wrong;
+        dialPressurizer.lightpressure.GetComponent<MeshRenderer>().material = wrong;
         powerbutton.isOn = false;
         yield break;
     }

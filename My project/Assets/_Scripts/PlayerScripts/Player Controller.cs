@@ -79,7 +79,8 @@ public class PlayerController : MonoBehaviour
 
         if (jumped && characterController.isGrounded)
         {
-            moveDirection.y = jumpForce;
+            //commented to disable jumping
+            //moveDirection.y = jumpForce;
         }
         else
         {
