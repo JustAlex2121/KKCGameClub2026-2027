@@ -9,10 +9,14 @@ public class OnOffButton : MonoBehaviour
     [SerializeField]private ConsoleLevernew leftLever;
     [SerializeField] private ConsoleLevernew rightLever;
     [SerializeField] private EngineControlScript engine;
+    [SerializeField] private SonarButton buttonSonar;
 
     public bool isOn = false;
     private Camera maincam;
     private CameraController camcontrol;
+    public Material onMaterial;
+    public Material brokenMaterial;
+    public Material offMaterial;
 
 
 
@@ -156,10 +160,18 @@ public class OnOffButton : MonoBehaviour
             if (isOn)
             {
                 Debug.Log("Mech control on");
+                gameObject.GetComponent<MeshRenderer>().material = onMaterial;
+                buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.canUseMaterial;
             }
             else if (!isOn)
             {
+
                 Debug.Log("Mech control off");
+                if(!engine.engineoverheated)
+                {
+                    gameObject.GetComponent<MeshRenderer>().material = offMaterial;
+                }
+                buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.controlOffMaterial;
                 leftLever.EngineOffBehavior();
                 rightLever.EngineOffBehavior();
                 //stops the mech on the map from being able to rotate on the y axis
@@ -196,9 +208,16 @@ public class OnOffButton : MonoBehaviour
             if (isOn)
             {
                 Debug.Log("Mech control on");
+                gameObject.GetComponent<MeshRenderer>().material = onMaterial;
+                buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.canUseMaterial;
             }
             else if (!isOn)
             {
+                if (!engine.engineoverheated)
+                {
+                    gameObject.GetComponent<MeshRenderer>().material = offMaterial;
+                }
+                buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.controlOffMaterial;
                 Debug.Log("Mech control off");
                 leftLever.EngineOffBehavior();
                 rightLever.EngineOffBehavior();

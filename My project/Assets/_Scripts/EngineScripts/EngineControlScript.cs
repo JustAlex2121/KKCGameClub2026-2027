@@ -5,7 +5,7 @@ public class EngineControlScript : MonoBehaviour
 {
 
     public bool engineoverheated;
-    [Header("How much the engine breaking increases enemy aggression(put half of what you want)")]
+    [Header("How much the engine breaking increases enemy aggression per second(put half of what you want)")]
     [SerializeField]private float enemyAggressionIncrease;
 
     [Header("How far the sound of the engine breaking reaches")]
@@ -18,7 +18,7 @@ public class EngineControlScript : MonoBehaviour
     [Header("How long before the engine breaks")]
     public float enginetimer;
 
-    //value storing if the rods are up or down(on or off)
+    [Header("Balues storing if the rods are up or down(on or off)")]
     public bool enginerod1on;
     public bool enginerod2on;
     public bool enginerod3on;
@@ -26,7 +26,6 @@ public class EngineControlScript : MonoBehaviour
     [Header("Enable to require at least one rod to be active")]
     public bool requireonerod;
 
-    //tried to use if statement in the onmousedown in the enginelever script to check if the rods in the engine were fine and if they were restrict movement, but that didn't work(couldn't figure out why)
     [Header("The colliders for the movable part of the engine")]
     public Collider rod1levercollider;
     public Collider rod2levercollider;
@@ -35,20 +34,24 @@ public class EngineControlScript : MonoBehaviour
     public Collider condenserdialcollider;
     public Collider pressuredialcollider;
 
-    //value for checking if the rods have already been put into the right position(not useful currently will be later when the rest of the engine stuff is implimented)
+
+    [Header("Whether or not the parts of the engine are fixed(condenser and pressurizer are grouped).")]
     public bool reactorrodsokay;
     public bool enginedialsokay;
 
-
-    //reference to other scripts
+    [Header("references to other scripts")]
     private CheckButtonLever button;
     [SerializeField] private CheckButtonCondenser dialCondenser;
     [SerializeField] private CheckButtonPressurizer dialPressurizer;
     [SerializeField] private OnOffButton powerbutton;
+    [SerializeField] private OnOffButton buttonPower;
+    [SerializeField] private SonarButton buttonSonar;
 
-    //materials for the lights
+    [Header("Materials for the engine lights")]
     public Material correct;
     public Material wrong;
+
+
 
 
     private void Start()
@@ -83,6 +86,8 @@ public class EngineControlScript : MonoBehaviour
         if(reactorrodsokay && enginedialsokay)
         {
             engineoverheated = false;
+            buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.canUseMaterial;
+            buttonPower.gameObject.GetComponent<MeshRenderer>().material = buttonPower.offMaterial;
             StartCoroutine(EngineTimer());
         }
     }
@@ -97,12 +102,11 @@ public class EngineControlScript : MonoBehaviour
             ElapsedTime += Time.deltaTime;
             yield return null;
         }
-
+        engineoverheated = true;
         AlertEnemies();
         reactorrodsokay = false;
         enginedialsokay = false;
         Debug.Log("engine overheated");
-        engineoverheated = true;
         rod1levercollider.enabled = true;
         rod2levercollider.enabled = true;
         rod3levercollider.enabled = true;
@@ -116,6 +120,8 @@ public class EngineControlScript : MonoBehaviour
         button.rodlight2.GetComponent<MeshRenderer>().material = wrong;
         button.rodlight3.GetComponent<MeshRenderer>().material = wrong;
         button.rodlight4.GetComponent<MeshRenderer>().material = wrong;
+        buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.controlOffMaterial;
+        buttonPower.gameObject.GetComponent<MeshRenderer>().material = buttonPower.brokenMaterial;
         dialCondenser.lightCondenser.GetComponent<MeshRenderer>().material = wrong;
         dialPressurizer.lightpressure.GetComponent<MeshRenderer>().material = wrong;
         powerbutton.isOn = false;
@@ -135,6 +141,7 @@ public class EngineControlScript : MonoBehaviour
 
     IEnumerator MakeNoise(Collider[] colliders)
     {
+        Debug.Log("began making noise(broken Engine");
         foreach (Collider hitCollider in colliders)
         {
             //ignores gameobjects with the "Environment" and "Mech" tag
@@ -148,7 +155,7 @@ public class EngineControlScript : MonoBehaviour
                 AggressionMeter meter = hitCollider.gameObject.GetComponent<AggressionMeter>();
                 if (meter != null)
                 {
-                    meter.aggression += enemyAggressionIncrease;
+                    StartCoroutine(IncreaseAggression(meter));
                 }
                 else
                 {
@@ -156,6 +163,17 @@ public class EngineControlScript : MonoBehaviour
                 }
             }
 
+        }
+        yield break;
+    }
+
+    IEnumerator IncreaseAggression(AggressionMeter meter)
+    {
+        while (engineoverheated)
+        {
+            meter.aggression += enemyAggressionIncrease;
+            yield return new WaitForSeconds(1f);
+            Debug.Log("aggression for " + meter.gameObject.name + " increased by " + enemyAggressionIncrease);
         }
         yield break;
     }

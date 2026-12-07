@@ -13,6 +13,10 @@ public class SonarButton : MonoBehaviour
     public float timeVisible = 5f;
     private Camera maincam;
     private CameraController cam;
+    public Material inUseMaterial;
+    public Material canUseMaterial;
+    public Material controlOffMaterial;
+
     [SerializeField] private OnOffButton OnOff;
 
     private void Start()
@@ -27,10 +31,12 @@ public class SonarButton : MonoBehaviour
         if (!engine.engineoverheated && OnOff.isOn)
         {
             sonar.FindObjectsInRange(timeVisible);
+            gameObject.GetComponent<MeshRenderer>().material = inUseMaterial;
         }
         else
         {
             Debug.Log("Cannot use sonar while engine is overheated or off");
+            
         }
 
     }
@@ -44,6 +50,7 @@ public class SonarButton : MonoBehaviour
                 if (!engine.engineoverheated && OnOff.isOn)
                 {
                     sonar.FindObjectsInRange(timeVisible);
+                    gameObject.GetComponent<MeshRenderer>().material = inUseMaterial;
                 }
                 else
                 {

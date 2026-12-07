@@ -5240,6 +5240,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: monster billy (7)
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 955
@@ -7062,6 +7066,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: monster billy (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 664.8058
@@ -8249,6 +8257,7 @@ MonoBehaviour:
   rotationTrackCollider: {fileID: 1927289173}
   lookdown: 0
   lookingatConsole: 0
+  lookingatEngine: 0
 --- !u!114 &330585549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8365,6 +8374,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   triggerCameraOffset: {x: -0.5, y: 0, z: 0}
   triggerCameraRotation: {x: 0, y: 90, z: 0}
+  engineInteractableType: Rods
 --- !u!33 &331664560
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -8608,7 +8618,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 59007322512d1dc4280d15262ab00d50, type: 2}
+  - {fileID: 2100000, guid: 1af1c4432975ca640a82f529cde6cefe, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8653,6 +8663,9 @@ MonoBehaviour:
   sonar: {fileID: 583920076}
   engine: {fileID: 444585678}
   timeVisible: 5
+  inUseMaterial: {fileID: 2100000, guid: 6fc80ab48213bd44ab62fd00bad975a9, type: 2}
+  canUseMaterial: {fileID: 2100000, guid: 59007322512d1dc4280d15262ab00d50, type: 2}
+  controlOffMaterial: {fileID: 2100000, guid: 1af1c4432975ca640a82f529cde6cefe, type: 2}
   OnOff: {fileID: 616839332}
 --- !u!1 &409974619
 GameObject:
@@ -9520,7 +9533,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   engineoverheated: 0
-  enemyAggressionIncrease: 20
+  enemyAggressionIncrease: 2
   noiseRange: 150
   displayNoiseRange: 1
   mechTransform: {fileID: 583920075}
@@ -9541,6 +9554,8 @@ MonoBehaviour:
   dialCondenser: {fileID: 762302769}
   dialPressurizer: {fileID: 1335820027}
   powerbutton: {fileID: 616839332}
+  buttonPower: {fileID: 616839332}
+  buttonSonar: {fileID: 397368393}
   correct: {fileID: 2100000, guid: 07c88135a3379f4448661dfb5490e505, type: 2}
   wrong: {fileID: 2100000, guid: bf2e041ae6dd2924a943f4e4dab7519f, type: 2}
 --- !u!43 &455696981
@@ -12983,6 +12998,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   detectionRadius: 150
   aggressionIncrease: 7.5
+  buttonSonar: {fileID: 397368393}
+  engine: {fileID: 444585678}
 --- !u!1 &586774210
 GameObject:
   m_ObjectHideFlags: 0
@@ -13609,7 +13626,11 @@ MonoBehaviour:
   leftLever: {fileID: 268126257}
   rightLever: {fileID: 1262123638}
   engine: {fileID: 444585678}
+  buttonSonar: {fileID: 397368393}
   isOn: 0
+  onMaterial: {fileID: 2100000, guid: c7e8047aaeab42549bcdbd638d396af1, type: 2}
+  brokenMaterial: {fileID: 2100000, guid: 9c7be23d96f1e1f48957961513eeac2a, type: 2}
+  offMaterial: {fileID: 2100000, guid: 4e4fbc4fac681654eacaa638ad3c92e4, type: 2}
   mechspeedmultiplier: 20
   turnspeed: 1
   mechrb: {fileID: 583920069}
@@ -13780,7 +13801,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "*Click and drag on the top of the \n  rods to move them up or down.\n*Then
     you can click the \"check\"\n  button to see if you have the correct rods down.\n*Green
-    = Correct\n*Red = Wrong"
+    = Correct\n*Red = Wrong\n*Press H to hide this text."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -13872,6 +13893,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: monster billy (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 548.1
@@ -14633,7 +14658,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "*Click and drag on valve \n  to move it.\n*See gauge on left to see \n
-    selected value.\n*Values: 0, 50, 100, 150,\n 200, 250, 300\n"
+    selected value.\n*Values: 0, 50, 100, 150,\n 200, 250, 300\n*Press H to hide
+    this text.\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -15427,10 +15453,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 629840998}
     m_Modifications:
+    - target: {fileID: 960840362306309865, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.03
+      objectReference: {fileID: 0}
     - target: {fileID: 1796478552450549309, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_Name
       value: monster billy (11)
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 162
@@ -15469,6 +15503,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5241230590653450196, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: m_Speed
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 8000826819414215656, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8670613355662289485, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -20422,6 +20468,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: monster billy (10)
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2634.9
@@ -20853,10 +20903,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "*Crashing into walls will lead \n  enemies to you.\n*Using the Sonar will
-    reveal \n  nearby enemies, but will also \n  alert them.\n*If your engine breaks
-    enemies\n  around you will be alerted and \n  you must fix it\n  or you will
-    be unable to move."
+  m_text: "*Press W and S to move left \n  lever up or down\n*Press Up and Down arrow
+    to \n  move right lever up or down\n*Press T to turn on engine\n*Press R to use
+    Sonar\n*Press H to hide Tutorial\n*Press M for more info\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -21167,6 +21216,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   triggerCameraOffset: {x: 0, y: 1.6, z: 0}
   triggerCameraRotation: {x: 90, y: 90, z: 0}
+  engineInteractableType: 
 --- !u!1 &895146945
 GameObject:
   m_ObjectHideFlags: 0
@@ -21679,6 +21729,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   triggerCameraOffset: {x: -0.2, y: 0.4, z: -0.6}
   triggerCameraRotation: {x: 0, y: 0, z: 0}
+  engineInteractableType: Valves
 --- !u!1 &908858654 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4686315426932836691, guid: 14cfd5a76b01a4cb5b373a4ac4885b2e, type: 3}
@@ -22449,6 +22500,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: monster billy (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1231.8
@@ -26262,6 +26317,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: monster billy (8)
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1254
@@ -31410,6 +31469,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: monster billy (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 629
@@ -33685,6 +33748,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: monster billy (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1051
@@ -35478,7 +35545,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b48befc4e2d6039489e895dd576d9301, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enableTutorials: 1
+  enableTutorials: 0
   consoleTutorial: {fileID: 875244426}
   valvesTutorial: {fileID: 646446577}
   rodsTutorial: {fileID: 621606968}
@@ -35561,6 +35628,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: monster billy (9)
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1299.7
@@ -37929,6 +38000,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: monster billy (6)
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 781.3
@@ -39241,6 +39316,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   triggerCameraOffset: {x: 0.43, y: 0.9, z: -0.1}
   triggerCameraRotation: {x: 90, y: 0, z: 180}
+  engineInteractableType: Valves
 --- !u!33 &1980125948
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -39369,6 +39445,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: monster billy
       objectReference: {fileID: 0}
+    - target: {fileID: 2575893404620611784, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
+      propertyPath: mechRb
+      value: 
+      objectReference: {fileID: 583920069}
     - target: {fileID: 2806149906944827658, guid: 24f6963dfb29cf742bd56f8580ec6f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 825.70575

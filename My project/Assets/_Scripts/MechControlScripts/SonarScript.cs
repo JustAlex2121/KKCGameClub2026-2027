@@ -7,9 +7,12 @@ public class SonarScript : MonoBehaviour
     public float detectionRadius = 5f;
     private float visibleTime = 5f;
 
+
     private bool sonarStarted;
     [Header("Put half of what you want")]
     [SerializeField]private float aggressionIncrease;
+    [SerializeField]private SonarButton buttonSonar;
+    [SerializeField] private EngineControlScript engine;
     
 
     void Start()
@@ -88,6 +91,15 @@ public class SonarScript : MonoBehaviour
         }
 
         sonarStarted = false;
+        if (!engine.engineoverheated)
+        {
+            buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.canUseMaterial;
+        }
+        else
+        {
+            buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.controlOffMaterial;
+        }
+
         yield break;
     }
 

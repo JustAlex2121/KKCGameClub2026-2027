@@ -34,14 +34,21 @@ public class CameraController : MonoBehaviour
     private CameraTriggerArea area;
     [SerializeField] private bool lookdown;
     public bool lookingatConsole;
+    public bool lookingatEngine;
     private UICenter ui;
-    private bool tutorialHidden;
+    private bool consoleTutorialHidden;
+    private bool rodTutorialHidden;
+    private bool valveTutorialHidden;
     private bool altTextDisplayed;
+    private string engineType;
 
     private void Start()
     {
         ui = GameObject.FindWithTag("Canvas").GetComponent<UICenter>();
-        tutorialHidden = false;
+        consoleTutorialHidden = false;
+        rodTutorialHidden = false;
+        valveTutorialHidden = false;
+
         altTextDisplayed = false;
     }
 
@@ -68,6 +75,11 @@ public class CameraController : MonoBehaviour
                 rotationTrackRenderer.enabled = true;
                 rotationTrackCollider.enabled = true;
                 lookingatConsole = false;
+                lookingatEngine = false;
+                engineType = "";
+                ui.rodsTutorial.gameObject.SetActive(false);
+                ui.consoleTutorial.gameObject.SetActive(false);
+                ui.valvesTutorial.gameObject.SetActive(false);
                 MoveCamera();
                 triggerarea.SetActive(true);
             }
@@ -100,14 +112,51 @@ public class CameraController : MonoBehaviour
                 if(currentTag == "Console")
                 {
                     lookingatConsole = true;
-                    if (ui.enableTutorials && !tutorialHidden && lookingatConsole)
+                    if (ui.enableTutorials && !consoleTutorialHidden && lookingatConsole)
                     {
                         ui.consoleTutorial.gameObject.SetActive(true);
-                        ui.consoleTutorial.text = "*Press W and S to move left \r\n  lever up or down\r\n*Press Up and Down arrow to \r\n  move right lever up or down\r\n*Press T to turn on engine\r\n*Press R to use Sonar\r\n*Press H to hide Tutorial\r\n*Press M for more info\r\n";
-                        
-
+                        /*
+                        if (!altTextDisplayed)
+                        {
+                            ui.consoleTutorial.gameObject.SetActive(true);
+                            ui.consoleTutorial.text = "*Press W and S to move left \r\n  lever up or down\r\n*Press Up and Down arrow to \r\n  move right lever up or down\r\n*Press T to turn on engine\r\n*Press R to use Sonar\r\n*Press H to hide Tutorial\r\n*Press M for more info\r\n";
+                        }
+                        else
+                        {
+                            ui.consoleTutorial.gameObject.SetActive(true);
+                            ui.consoleTutorial.text = "*Crashing into walls will lead \r\n  enemies to you.\r\n*Using the Sonar will reveal \r\n  nearby enemies, but will also \r\n  alert them.\r\n*If your engine breaks enemies\r\n  around you will be alerted and \r\n  you must fix it\r\n  or you will be unable to move.";
+                        }
+                        */
                     }
                    
+                }
+                else if(currentTag == "Engine")
+                {
+                    lookingatEngine = true;
+                    engineType = area.engineInteractableType;
+                    if (ui.enableTutorials && lookingatEngine)
+                    {
+                        if(engineType == "Rods")
+                        {
+                            if (!rodTutorialHidden)
+                            {
+                                ui.rodsTutorial.gameObject.SetActive(!rodTutorialHidden);
+                                //ui.rodsTutorial.text = "*Click and drag on the top of the \r\n  rods to move them up or down.\r\n*Then you can click the \"check\"\r\n  button to see if you have the correct rods down.\r\n*Green = Correct\r\n*Red = Wrong\r\n*Press H to hide this text.";
+                            }
+                            
+                        }
+                        else if(engineType == "Valves")
+                        {
+                            if (!valveTutorialHidden)
+                            {
+                                ui.valvesTutorial.gameObject.SetActive(!valveTutorialHidden);
+                                //ui.valvesTutorial.text = "*Click and drag on valve \r\n  to move it.\r\n*See gauge on left to see \r\n selected value.\r\n*Values: 0, 50, 100, 150,\r\n 200, 250, 300\r\n*Press H to hide this text.\r\n";
+                            }
+                           
+                        }
+
+
+                    }
                 }
                 if (!storedPos)
                 {
@@ -205,19 +254,33 @@ public class CameraController : MonoBehaviour
     {
         if (context.performed)
         {
-            if (ui.enableTutorials && lookingatConsole)
+            if (ui.enableTutorials)
             {
-                tutorialHidden = !tutorialHidden;
-                if (tutorialHidden)
+                if (lookingatConsole)
                 {
-                    ui.consoleTutorial.gameObject.SetActive(false);
+                    consoleTutorialHidden = !consoleTutorialHidden;
+                    ui.consoleTutorial.gameObject.SetActive(!consoleTutorialHidden);
+                    
+                }
+                else if (lookingatEngine)
+                {
+                    if(engineType == "Rods")
+                    {
+                        rodTutorialHidden = !rodTutorialHidden;
+                        ui.rodsTutorial.gameObject.SetActive(!rodTutorialHidden);
+                    }
+                    else if(engineType == "Valves")
+                    {
+                        valveTutorialHidden = !valveTutorialHidden;
+                        ui.valvesTutorial.gameObject.SetActive(!valveTutorialHidden);
+                    }
 
                 }
-                else if (!tutorialHidden)
+                else
                 {
-                    ui.consoleTutorial.gameObject.SetActive(true);
-
+                    Debug.Log("can't hide text enable tutorials is " + ui.enableTutorials + " looking at console is " + lookingatConsole + " looking at engine is " + lookingatEngine + " engine type is " + engineType + " consoletutorialhidden is " + consoleTutorialHidden + " rod tutorial hidden is " + rodTutorialHidden + " value tutorial hiiden is " + valveTutorialHidden);
                 }
+
             }
             
         }
@@ -227,8 +290,9 @@ public class CameraController : MonoBehaviour
     {
         if (context.performed)
         {
-            if (ui.enableTutorials && lookingatConsole && !tutorialHidden)
+            if (ui.enableTutorials && lookingatConsole && !consoleTutorialHidden)
             {
+                altTextDisplayed = !altTextDisplayed;
                 if (altTextDisplayed)
                 {
                     ui.consoleTutorial.text = "*Crashing into walls will lead \r\n  enemies to you.\r\n*Using the Sonar will reveal \r\n  nearby enemies, but will also \r\n  alert them.\r\n*If your engine breaks enemies\r\n  around you will be alerted and \r\n  you must fix it\r\n  or you will be unable to move.";
@@ -239,7 +303,11 @@ public class CameraController : MonoBehaviour
                     ui.consoleTutorial.text = "*Press W and S to move left \r\n  lever up or down\r\n*Press Up and Down arrow to \r\n  move right lever up or down\r\n*Press T to turn on engine\r\n*Press R to use Sonar\r\n*Press H to hide Tutorial\r\n*Press M for more info\r\n";
 
                 }
-                altTextDisplayed = !altTextDisplayed;
+
+            }
+            else
+            {
+                Debug.Log("can't display alt text enable tutorials is " + ui.enableTutorials + " looking at console is " + lookingatConsole + " console tutorial hidden is " + consoleTutorialHidden);
             }
 
         }
