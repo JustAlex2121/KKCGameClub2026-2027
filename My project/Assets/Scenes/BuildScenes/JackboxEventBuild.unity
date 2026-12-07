@@ -12976,7 +12976,7 @@ Transform:
   m_GameObject: {fileID: 583920068}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 189.3, y: 6.57, z: -144.3}
+  m_LocalPosition: {x: 91.7, y: 6.57, z: -61.7}
   m_LocalScale: {x: 6.0187316, y: 4.029541, z: 6.0187316}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -14053,8 +14053,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 634203426}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.4, y: 2.02, z: 1.14}
+  m_LocalRotation: {x: 0, y: -1, z: 0, w: 0}
+  m_LocalPosition: {x: -12.646, y: 2.02, z: 3.9}
   m_LocalScale: {x: 1.7336, y: 0.8333415, z: 4.3371205}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -14067,7 +14067,7 @@ Transform:
   - {fileID: 616839327}
   - {fileID: 397368388}
   m_Father: {fileID: 302389850}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -180, z: 0}
 --- !u!65 &634203428
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -21215,7 +21215,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   triggerCameraOffset: {x: 0, y: 1.6, z: 0}
-  triggerCameraRotation: {x: 90, y: 90, z: 0}
+  triggerCameraRotation: {x: 90, y: -90, z: 0}
   engineInteractableType: 
 --- !u!1 &895146945
 GameObject:

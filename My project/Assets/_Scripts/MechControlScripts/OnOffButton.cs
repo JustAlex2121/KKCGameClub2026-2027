@@ -73,7 +73,7 @@ public class OnOffButton : MonoBehaviour
 
 
             //turning
-            if(leftLever.isUp && (!rightLever.isUp && !rightLever.isNeutral))
+            if(rightLever.isUp && (!leftLever.isUp && !leftLever.isNeutral))
             {
                 mechrb.linearVelocity = Vector3.zero;
                 //allows for mech on map to rotate on the y axis
@@ -88,7 +88,7 @@ public class OnOffButton : MonoBehaviour
                 }
                 mechrb.angularVelocity = new Vector3(0f, finalturnspeed, 0f);
             }
-            else if((!leftLever.isUp && !leftLever.isNeutral) && rightLever.isUp)
+            else if((!rightLever.isUp && !rightLever.isNeutral) && leftLever.isUp)
             {
                 mechrb.linearVelocity = Vector3.zero;
                 //allows for mech on map to rotate on the y axis
