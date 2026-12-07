@@ -20863,7 +20863,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &875244425
 RectTransform:
   m_ObjectHideFlags: 0
@@ -20880,8 +20880,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 185.9, y: 138.5}
-  m_SizeDelta: {x: 343.21, y: 252.4567}
+  m_AnchoredPosition: {x: 180, y: 126}
+  m_SizeDelta: {x: 343.21, y: 231.2542}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &875244426
 MonoBehaviour:
@@ -20905,7 +20905,7 @@ MonoBehaviour:
       m_Calls: []
   m_text: "*Press W and S to move left \n  lever up or down\n*Press Up and Down arrow
     to \n  move right lever up or down\n*Press T to turn on engine\n*Press R to use
-    Sonar\n*Press H to hide Tutorial\n*Press M for more info\n"
+    Sonar\n*Press M for more info\n*Press H to hide Tutorial"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}

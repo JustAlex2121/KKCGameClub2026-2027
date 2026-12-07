@@ -124,7 +124,7 @@ public class OnOffButton : MonoBehaviour
         {
             if (hasReset == false)
             {
-                Debug.Log("Mech control off");
+                //Debug.Log("Mech control off");
                 leftLever.EngineOffBehavior();
                 rightLever.EngineOffBehavior();
                 //stops the mech on the map from being able to rotate on the y axis
@@ -151,22 +151,18 @@ public class OnOffButton : MonoBehaviour
                 isOn = !isOn;
                 hasReset = false;
             }
-            else
-            {
-                Debug.Log("Fix engine to turn on mech control");
-            }
 
 
             if (isOn)
             {
-                Debug.Log("Mech control on");
+                //Debug.Log("Mech control on");
                 gameObject.GetComponent<MeshRenderer>().material = onMaterial;
                 buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.canUseMaterial;
             }
             else if (!isOn)
             {
 
-                Debug.Log("Mech control off");
+                //Debug.Log("Mech control off");
                 if(!engine.engineoverheated)
                 {
                     gameObject.GetComponent<MeshRenderer>().material = offMaterial;
@@ -199,15 +195,11 @@ public class OnOffButton : MonoBehaviour
                 isOn = !isOn;
                 hasReset = false;
             }
-            else
-            {
-                Debug.Log("Fix engine to turn on mech control");
-            }
 
 
             if (isOn)
             {
-                Debug.Log("Mech control on");
+               // Debug.Log("Mech control on");
                 gameObject.GetComponent<MeshRenderer>().material = onMaterial;
                 buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.canUseMaterial;
             }
@@ -218,7 +210,7 @@ public class OnOffButton : MonoBehaviour
                     gameObject.GetComponent<MeshRenderer>().material = offMaterial;
                 }
                 buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.controlOffMaterial;
-                Debug.Log("Mech control off");
+               // Debug.Log("Mech control off");
                 leftLever.EngineOffBehavior();
                 rightLever.EngineOffBehavior();
                 //stops the mech on the map from being able to rotate on the y axis
