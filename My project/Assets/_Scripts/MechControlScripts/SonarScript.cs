@@ -62,12 +62,14 @@ public class SonarScript : MonoBehaviour
                     Debug.Log("enemy does not have Aggression Meter Script!!!!");
                 }
 
+                GameObject targetEnemy = hitCollider.gameObject;
+                MeshRenderer targetrenderer = targetEnemy.GetComponent<MeshRenderer>();
+                targetrenderer.enabled = true;
+                //Debug.Log("Found object: " + targetEnemy.name);
+
             }
 
-            GameObject targetEnemy = hitCollider.gameObject;
-            MeshRenderer targetrenderer = targetEnemy.GetComponent<MeshRenderer>();
-            targetrenderer.enabled = true;
-            Debug.Log("Found object: " + targetEnemy.name);
+
             yield return new WaitForSeconds(.2f);
 
         }
@@ -82,10 +84,13 @@ public class SonarScript : MonoBehaviour
                 continue;
             }
 
-
-            GameObject targetEnemy = hitCollider.gameObject;
-            MeshRenderer targetrenderer = targetEnemy.GetComponent<MeshRenderer>();
-            targetrenderer.enabled = false;
+            if (hitCollider.gameObject.CompareTag("Enemy"))
+            {
+                GameObject targetEnemy = hitCollider.gameObject;
+                MeshRenderer targetrenderer = targetEnemy.GetComponent<MeshRenderer>();
+                targetrenderer.enabled = false;
+            }
+            
             yield return new WaitForSeconds(.2f);
 
         }
