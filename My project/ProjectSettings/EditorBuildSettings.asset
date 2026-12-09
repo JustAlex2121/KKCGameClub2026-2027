@@ -6,13 +6,13 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/BuildScenes/JackboxEventBuild.unity
+    path: Assets/Scenes/JackBoxBuildScenes/JackboxEventBuild.unity
     guid: f64df1946b9dd844c94ad75e566a4ea9
   - enabled: 1
-    path: Assets/Scenes/BuildScenes/GameOver.unity
+    path: Assets/Scenes/JackBoxBuildScenes/GameOver.unity
     guid: 9a411035788596745a1843cd0b743976
   - enabled: 1
-    path: Assets/Scenes/BuildScenes/Game completed.unity
+    path: Assets/Scenes/JackBoxBuildScenes/Game completed.unity
     guid: 2a5957534e2e4f9419e776c6b2e54a62
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
