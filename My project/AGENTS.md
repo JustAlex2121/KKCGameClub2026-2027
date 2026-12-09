@@ -2,7 +2,7 @@
 - Project name: My project
 - Unity version: Unity 6000.0.66f2
 - Active game object:
-  - Name: Mech
-  - Tag: Mech
+  - Name: billy
+  - Tag: Enemy
   - Layer: Default
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->
