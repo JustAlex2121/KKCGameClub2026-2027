@@ -75,11 +75,17 @@ public class EngineControlScript : MonoBehaviour
 
     public void CheckEngineStatus()
     {
+        if (dialCondenser.condenserFixed)
+        {
+            condenserdialcollider.enabled = false;
+        }
+        if (dialPressurizer.pressureFixed)
+        {
+            pressuredialcollider.enabled = false;
+        }
         if(dialCondenser.condenserFixed && dialPressurizer.pressureFixed)
         {
             enginedialsokay = true;
-            condenserdialcollider.enabled = false;
-            pressuredialcollider.enabled = false;
         }
 
         if(reactorrodsokay && enginedialsokay)

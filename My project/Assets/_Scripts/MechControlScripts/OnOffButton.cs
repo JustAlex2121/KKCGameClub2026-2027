@@ -31,7 +31,15 @@ public class OnOffButton : MonoBehaviour
 
     public float turnspeed;
     private float finalturnspeed;
+    private bool isMoving;
+
     [SerializeField] private Rigidbody mechrb;
+    [Header("How much the mech moving increases enemy aggression per second(put half of what you want)")]
+    [SerializeField] private float moveEnemyAggressionIncrease;
+    [SerializeField] private float noiseDistance;
+    [SerializeField] private bool showDistance;
+    private bool ranAlready;
+
 
     
     //bool to check if the position of the levers has reset after the engine overheated
@@ -43,6 +51,8 @@ public class OnOffButton : MonoBehaviour
     {
         isOn = false;
         hasReset = false;
+        isMoving = false;
+        ranAlready = false;
         maincam = Camera.main;
         camcontrol = maincam.GetComponent<CameraController>();
     }
@@ -63,6 +73,7 @@ public class OnOffButton : MonoBehaviour
                 Vector3 globalDirection = mechrb.rotation * localDirection;
                 Vector3 targetVelocity = globalDirection * mechspeedmultiplier;
                 mechrb.linearVelocity = targetVelocity;
+                isMoving = true;
             }
             else if((!leftLever.isUp && !leftLever.isNeutral) && (!rightLever.isUp && !rightLever.isNeutral))
             {
@@ -75,6 +86,7 @@ public class OnOffButton : MonoBehaviour
                 Vector3 globalDirection = mechrb.rotation * localDirection;
                 Vector3 targetVelocity = globalDirection * mechspeedmultiplier;
                 mechrb.linearVelocity = targetVelocity;
+                isMoving = true;
             }
 
 
@@ -82,6 +94,7 @@ public class OnOffButton : MonoBehaviour
             //turning
             if (rightLever.isUp && (!leftLever.isUp && !leftLever.isNeutral))
             {
+                isMoving = false;
                 mechrb.linearVelocity = Vector3.zero;
                 //allows for mech on map to rotate on the y axis
                 mechrb.constraints &= ~RigidbodyConstraints.FreezeRotationY;
@@ -97,6 +110,7 @@ public class OnOffButton : MonoBehaviour
             }
             else if((!rightLever.isUp && !rightLever.isNeutral) && leftLever.isUp)
             {
+                isMoving = false;
                 mechrb.linearVelocity = Vector3.zero;
                 //allows for mech on map to rotate on the y axis
                 mechrb.constraints &= ~RigidbodyConstraints.FreezeRotationY;
@@ -125,6 +139,7 @@ public class OnOffButton : MonoBehaviour
                 //sets the mech's velocity to zero when either of the levers is neither up or down
                 mechrb.linearVelocity = Vector3.zero;
                 mechrb.angularVelocity = new Vector3(0, 0f, 0f);
+                isMoving = false;
             }   
         }
         else if (engine.engineoverheated)
@@ -145,8 +160,16 @@ public class OnOffButton : MonoBehaviour
                 //sets the mech's velocity to zero when either of the levers is neither up or down
                 mechrb.linearVelocity = Vector3.zero;
                 mechrb.angularVelocity = new Vector3(0, 0f, 0f);
+                isMoving = false;
                 hasReset = true;
             }
+        }
+
+        if (isMoving && !ranAlready)
+        {
+
+            AlertEnemies();
+            ranAlready = true;
         }
     }
     private void OnMouseDown()
@@ -168,6 +191,7 @@ public class OnOffButton : MonoBehaviour
             }
             else
             {
+                isMoving = false;
                 //Debug.Log("Mech control off");
                 if (!engine.engineoverheated)
                 {
@@ -214,6 +238,7 @@ public class OnOffButton : MonoBehaviour
             }
             else
             {
+                isMoving = false;
                 if (!engine.engineoverheated)
                 {
                     gameObject.GetComponent<MeshRenderer>().material = offMaterial;
@@ -238,6 +263,75 @@ public class OnOffButton : MonoBehaviour
                 mechrb.angularVelocity = new Vector3(0, 0f, 0f);
             }
 
+        }
+
+    }
+
+    public void AlertEnemies()
+    {
+
+
+        StartCoroutine(MakeNoise(GetEnemyColliders()));
+
+
+    }
+
+    IEnumerator MakeNoise(Collider[] colliders)
+    {
+        foreach (Collider hitCollider in colliders)
+        {
+
+                AggressionMeter meter = hitCollider.gameObject.GetComponent<AggressionMeter>();
+                if (meter != null)
+                {
+                    StartCoroutine(IncreaseAggression(meter));
+                }
+                else
+                {
+                    Debug.Log("enemy does not have Aggression Meter Script!!!!");
+                }
+            
+
+        }
+        yield break;
+    }
+
+    IEnumerator IncreaseAggression(AggressionMeter meter)
+    {
+
+            meter.aggression += moveEnemyAggressionIncrease;
+            yield return new WaitForSeconds(1f);
+            //Debug.Log("aggression for " + meter.gameObject.name + " increased by " + moveEnemyAggressionIncrease);
+        ranAlready = false;
+        yield break;
+    }
+
+    public Collider[] GetEnemyColliders()
+    {
+        //gets all colliders within the sphere
+        Collider[] allColliders = Physics.OverlapSphere(mechrb.gameObject.transform.position, noiseDistance);
+
+        //filters the colliders by tag
+        List<Collider> taggedColliders = new List<Collider>();
+        foreach (Collider col in allColliders)
+        {
+            if (col.CompareTag("Enemy"))
+            {
+                taggedColliders.Add(col);
+            }
+        }
+
+        //converts the list back to an array
+        return taggedColliders.ToArray();
+    }
+
+    //visualizes the detection radius in the scene view
+    void OnDrawGizmosSelected()
+    {
+        if (showDistance)
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(mechrb.gameObject.transform.position, noiseDistance);
         }
 
     }

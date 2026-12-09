@@ -77,7 +77,6 @@ public class DialControl : MonoBehaviour
         if (useSnapAngles)
         {
             float snappedAngle = GetClosestAllowedAngle(targetAngle);
-            Debug.Log(snappedAngle);
             if (!firsttimeRan)
             {
                 snappedAngle = snapAngles[0];
