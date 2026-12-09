@@ -284,12 +284,12 @@ public class CameraController : MonoBehaviour
                 altTextDisplayed = !altTextDisplayed;
                 if (altTextDisplayed)
                 {
-                    ui.consoleTutorial.text = "*Crashing into walls will lead \r\n  enemies to you.\r\n*Using the Sonar will reveal \r\n  nearby enemies, but will also \r\n  alert them.\r\n*If your engine breaks enemies\r\n  around you will be alerted and \r\n  you must fix it\r\n  or you will be unable to move.";
+                    ui.consoleTutorial.text = "*Crashing into walls will lead \r\n  enemies to you.\r\n*Using the Sonar will reveal \r\n  nearby enemies, but will also \r\n  alert them.\r\n*If your engine breaks enemies\r\n  around you will be alerted and \r\n  you must fix it or you will be\r\n  unable to move.";
                     
                 }
                 else if (!altTextDisplayed)
                 {
-                    ui.consoleTutorial.text = "*Press W and S to move left \r\n  lever up or down\r\n*Press Up and Down arrow to \r\n  move right lever up or down\r\n*Press T to turn on engine\r\n*Press R to use Sonar\r\n*Press M for more info\r\n*Press H to hide Tutorial";
+                    ui.consoleTutorial.text = "*Click and drag to use engine\r\n  buttons and levers\r\n\t\tor\r\n*Press W and S to move left \r\n  lever up or down\r\n*Press Up and Down arrow to \r\n  move right lever up or down\r\n*Press T to turn on engine\r\n*Press R to use Sonar\r\n\r\n*Press M for more info\r\n*Press H to hide Tutorial";
 
                 }
 

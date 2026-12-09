@@ -2,7 +2,7 @@
 - Project name: My project
 - Unity version: Unity 6000.0.66f2
 - Active game object:
-  - Name: Main Camera
-  - Tag: MainCamera
-  - Layer: Default
+  - Name: Condensor and Pressurizer Tutorial 
+  - Tag: Untagged
+  - Layer: UI
 <!-- UNITY CODE ASSIST INSTRUCTIONS END -->

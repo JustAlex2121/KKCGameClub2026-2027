@@ -8,17 +8,12 @@ public class SonarScript : MonoBehaviour
     private float visibleTime = 5f;
 
 
-    private bool sonarStarted;
     [Header("Put half of what you want")]
     [SerializeField]private float aggressionIncrease;
     [SerializeField]private SonarButton buttonSonar;
     [SerializeField] private EngineControlScript engine;
+    [SerializeField] private OnOffButton ignition;
     
-
-    void Start()
-    {
-        sonarStarted = false;
-    }
 
 
     public void FindObjectsInRange(float time)
@@ -26,16 +21,35 @@ public class SonarScript : MonoBehaviour
 
         visibleTime = time;
 
-        if (!sonarStarted)
+        if (!buttonSonar.sonarStarted)
         {
-            sonarStarted = true;
-            //gets all colliders within the radius
-            Collider[] hitColliders = Physics.OverlapSphere(transform.position, detectionRadius);
-            
+            buttonSonar.sonarStarted = true;
+            Collider[] hitColliders = GetEnemyColliders();
+
+
 
             StartCoroutine(RevealEnemies(GetObjectsInRangeSorted(hitColliders)));
         }
             
+    }
+
+    public Collider[] GetEnemyColliders()
+    {
+        //gets all colliders within the sphere
+        Collider[] allColliders = Physics.OverlapSphere(transform.position, detectionRadius);
+
+        //filters the colliders by tag
+        List<Collider> taggedColliders = new List<Collider>();
+        foreach (Collider col in allColliders)
+        {
+            if (col.CompareTag("Enemy"))
+            {
+                taggedColliders.Add(col);
+            }
+        }
+
+        //converts the list back to an array
+        return taggedColliders.ToArray();
     }
 
 
@@ -44,32 +58,21 @@ public class SonarScript : MonoBehaviour
     {
         foreach (Collider hitCollider in colliders)
         {
-            //ignores gameobjects with the "Environment" and "Mech" tag
-            if (hitCollider.gameObject.CompareTag("Environment") || hitCollider.gameObject.CompareTag("Mech"))
+ 
+            AggressionMeter meter = hitCollider.gameObject.GetComponent<AggressionMeter>();
+            if (meter != null)
             {
-                continue;
+                meter.aggression += aggressionIncrease;
+            }
+            else
+            {
+                Debug.Log("enemy does not have Aggression Meter Script!!!!");
             }
 
-            if (hitCollider.gameObject.CompareTag("Enemy"))
-            {
-                AggressionMeter meter = hitCollider.gameObject.GetComponent<AggressionMeter>();
-                if(meter != null)
-                {
-                    meter.aggression += aggressionIncrease;
-                }
-                else
-                {
-                    Debug.Log("enemy does not have Aggression Meter Script!!!!");
-                }
-
-                GameObject targetEnemy = hitCollider.gameObject;
-                MeshRenderer targetrenderer = targetEnemy.GetComponent<MeshRenderer>();
-                targetrenderer.enabled = true;
-                //Debug.Log("Found object: " + targetEnemy.name);
-
-            }
-
-
+            GameObject targetEnemy = hitCollider.gameObject;
+            MeshRenderer targetrenderer = targetEnemy.GetComponent<MeshRenderer>();
+            targetrenderer.enabled = true;
+            //Debug.Log("Found object: " + targetEnemy.name);
             yield return new WaitForSeconds(.2f);
 
         }
@@ -78,27 +81,24 @@ public class SonarScript : MonoBehaviour
 
         foreach (Collider hitCollider in colliders)
         {
-            //ignores gameobjects with the "Environment" and "Mech" tag
-            if (hitCollider.gameObject.CompareTag("Environment") || hitCollider.gameObject.CompareTag("Mech"))
-            {
-                continue;
-            }
-
-            if (hitCollider.gameObject.CompareTag("Enemy"))
-            {
-                GameObject targetEnemy = hitCollider.gameObject;
-                MeshRenderer targetrenderer = targetEnemy.GetComponent<MeshRenderer>();
-                targetrenderer.enabled = false;
-            }
-            
+             GameObject targetEnemy = hitCollider.gameObject;
+             MeshRenderer targetrenderer = targetEnemy.GetComponent<MeshRenderer>();
+            targetrenderer.enabled = false;
             yield return new WaitForSeconds(.2f);
 
         }
 
-        sonarStarted = false;
+        buttonSonar.sonarStarted = false;
         if (!engine.engineoverheated)
         {
-            buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.canUseMaterial;
+            if (ignition.isOn)
+            {
+                buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.canUseMaterial;
+            }
+            else
+            {
+                buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.controlOffMaterial;
+            }
         }
         else
         {

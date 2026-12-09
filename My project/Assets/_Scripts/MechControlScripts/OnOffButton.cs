@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -6,8 +8,11 @@ using UnityEngine.InputSystem;
 public class OnOffButton : MonoBehaviour
 {
 
-    [SerializeField]private ConsoleLevernew leftLever;
-    [SerializeField] private ConsoleLevernew rightLever;
+    //[SerializeField]private ConsoleLevernew leftLever;
+    //[SerializeField] private ConsoleLevernew rightLever;
+
+    [SerializeField] private ConsoleLeverFinal leftLever;
+    [SerializeField] private ConsoleLeverFinal rightLever;
     [SerializeField] private EngineControlScript engine;
     [SerializeField] private SonarButton buttonSonar;
 
@@ -27,6 +32,7 @@ public class OnOffButton : MonoBehaviour
     public float turnspeed;
     private float finalturnspeed;
     [SerializeField] private Rigidbody mechrb;
+
     
     //bool to check if the position of the levers has reset after the engine overheated
     //did it this way so that a bunch of code isn't running every frame if the controls are off or the engine is overheated
@@ -44,7 +50,7 @@ public class OnOffButton : MonoBehaviour
     {
         if (isOn)
         {
-
+            
             //forward and back movement
             if(leftLever.isUp && leftLever.isUp)
             {
@@ -72,8 +78,9 @@ public class OnOffButton : MonoBehaviour
             }
 
 
+
             //turning
-            if(rightLever.isUp && (!leftLever.isUp && !leftLever.isNeutral))
+            if (rightLever.isUp && (!leftLever.isUp && !leftLever.isNeutral))
             {
                 mechrb.linearVelocity = Vector3.zero;
                 //allows for mech on map to rotate on the y axis
@@ -159,15 +166,17 @@ public class OnOffButton : MonoBehaviour
                 gameObject.GetComponent<MeshRenderer>().material = onMaterial;
                 buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.canUseMaterial;
             }
-            else if (!isOn)
+            else
             {
-
                 //Debug.Log("Mech control off");
-                if(!engine.engineoverheated)
+                if (!engine.engineoverheated)
                 {
                     gameObject.GetComponent<MeshRenderer>().material = offMaterial;
                 }
-                buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.controlOffMaterial;
+                if (!buttonSonar.sonarStarted)
+                {
+                    buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.controlOffMaterial;
+                }
                 leftLever.EngineOffBehavior();
                 rightLever.EngineOffBehavior();
                 //stops the mech on the map from being able to rotate on the y axis
@@ -203,14 +212,17 @@ public class OnOffButton : MonoBehaviour
                 gameObject.GetComponent<MeshRenderer>().material = onMaterial;
                 buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.canUseMaterial;
             }
-            else if (!isOn)
+            else
             {
                 if (!engine.engineoverheated)
                 {
                     gameObject.GetComponent<MeshRenderer>().material = offMaterial;
                 }
-                buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.controlOffMaterial;
-               // Debug.Log("Mech control off");
+                if (!buttonSonar.sonarStarted)
+                {
+                    buttonSonar.gameObject.GetComponent<MeshRenderer>().material = buttonSonar.controlOffMaterial;
+                }
+                // Debug.Log("Mech control off");
                 leftLever.EngineOffBehavior();
                 rightLever.EngineOffBehavior();
                 //stops the mech on the map from being able to rotate on the y axis

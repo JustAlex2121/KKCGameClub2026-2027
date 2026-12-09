@@ -320,7 +320,7 @@ MonoBehaviour:
     - line: '|   - m_BuildTarget: '
     - line: '|     m_Icons:'
     - line: '|     - serializedVersion: 2'
-    - line: '|       m_Icon: {fileID: 2800000, guid: c202c162f5372fc4f82c9770f794a088,
+    - line: '|       m_Icon: {fileID: 2800000, guid: a20089e9265a7b747a99998960da9bf1,
         type: 3}'
     - line: '|       m_Width: 128'
     - line: '|       m_Height: 128'

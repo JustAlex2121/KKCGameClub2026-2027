@@ -16,6 +16,7 @@ public class SonarButton : MonoBehaviour
     public Material inUseMaterial;
     public Material canUseMaterial;
     public Material controlOffMaterial;
+    [HideInInspector]public bool sonarStarted;
 
     [SerializeField] private OnOffButton OnOff;
 
@@ -23,6 +24,7 @@ public class SonarButton : MonoBehaviour
     {
         maincam = Camera.main;
         cam = maincam.GetComponent<CameraController>();
+        sonarStarted = false;
     }
 
 

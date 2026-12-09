@@ -43,7 +43,6 @@ public class EngineControlScript : MonoBehaviour
     private CheckButtonLever button;
     [SerializeField] private CheckButtonCondenser dialCondenser;
     [SerializeField] private CheckButtonPressurizer dialPressurizer;
-    [SerializeField] private OnOffButton powerbutton;
     [SerializeField] private OnOffButton buttonPower;
     [SerializeField] private SonarButton buttonSonar;
 
@@ -124,7 +123,7 @@ public class EngineControlScript : MonoBehaviour
         buttonPower.gameObject.GetComponent<MeshRenderer>().material = buttonPower.brokenMaterial;
         dialCondenser.lightCondenser.GetComponent<MeshRenderer>().material = wrong;
         dialPressurizer.lightpressure.GetComponent<MeshRenderer>().material = wrong;
-        powerbutton.isOn = false;
+        buttonPower.isOn = false;
         yield break;
     }
 
