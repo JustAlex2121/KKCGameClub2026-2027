@@ -14,6 +14,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/JackBoxBuildScenes/Game completed.unity
     guid: 2a5957534e2e4f9419e776c6b2e54a62
+  - enabled: 1
+    path: Assets/Scenes/Postbranch/Postscene.unity
+    guid: bf3e985ef1cffa5478d2ef68eb136fcd
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
