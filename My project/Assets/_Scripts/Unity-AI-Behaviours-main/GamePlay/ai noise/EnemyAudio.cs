@@ -45,5 +45,11 @@ public class EnemyAudio : MonoBehaviour
             audiosource.Play();
             previousLevel = currentLevel;
        } 
+
+       if (mechtransform == null) return;
+
+        float distance = Vector3.Distance(transform.position, mechtransform.position);
+
+        audiosource.volume = Mathf.InverseLerp(maxhearing, 0f, distance);
     }
 }

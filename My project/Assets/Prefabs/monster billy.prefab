@@ -319,18 +319,18 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 71594e828e3ec3c49b413c1310e6f6e2, type: 3}
-  m_PlayOnAwake: 0
+  m_PlayOnAwake: 1
   m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
+  m_Pitch: 3
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
+  Priority: 0
   DopplerLevel: 1
   MinDistance: 1
   MaxDistance: 500
-  Pan2D: 0
+  Pan2D: 1
   rolloffMode: 0
   BypassEffects: 0
   BypassListenerEffects: 0
@@ -421,5 +421,5 @@ MonoBehaviour:
   curiousClip: {fileID: 8300000, guid: 8d705535db5ed604096575d36c9d38b9, type: 3}
   huntingClip: {fileID: 8300000, guid: 63224afb185a8ee49857d7dea0714da3, type: 3}
   aggressionmeter: {fileID: 6039380437717330980}
-  mechtransform: {fileID: 960840362306309865}
-  maxhearing: 5
+  mechtransform: {fileID: 4510685638736359927, guid: bf89423403a57b04ea8fba0cc48a2439, type: 3}
+  maxhearing: 50
